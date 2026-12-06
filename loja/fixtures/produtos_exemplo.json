@@ -1,0 +1,10 @@
+[
+  {"model": "loja.produto", "pk": 1, "fields": {"nome": "Pão francês", "descricao": "Crocante por fora, macio por dentro.", "preco": "0.80", "imagem": "", "disponivel": true}},
+  {"model": "loja.produto", "pk": 2, "fields": {"nome": "Pão de queijo", "descricao": "Feito com queijo minas.", "preco": "1.50", "imagem": "", "disponivel": true}},
+  {"model": "loja.produto", "pk": 3, "fields": {"nome": "Croissant", "descricao": "Massa folhada amanteigada.", "preco": "6.00", "imagem": "", "disponivel": true}},
+  {"model": "loja.produto", "pk": 4, "fields": {"nome": "Bolo de cenoura", "descricao": "Fatia com cobertura de chocolate.", "preco": "7.50", "imagem": "", "disponivel": true}},
+  {"model": "loja.produto", "pk": 5, "fields": {"nome": "Sonho", "descricao": "Recheado com creme.", "preco": "5.00", "imagem": "", "disponivel": true}},
+  {"model": "loja.produto", "pk": 6, "fields": {"nome": "Café coado", "descricao": "Copo de 200 ml.", "preco": "4.00", "imagem": "", "disponivel": true}},
+  {"model": "loja.produto", "pk": 7, "fields": {"nome": "Pão de forma integral", "descricao": "Pacote com 500 g.", "preco": "12.00", "imagem": "", "disponivel": true}},
+  {"model": "loja.produto", "pk": 8, "fields": {"nome": "Coxinha", "descricao": "Recheio de frango com catupiry.", "preco": "6.50", "imagem": "", "disponivel": true}}
+]

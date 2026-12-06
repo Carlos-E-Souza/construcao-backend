@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Imagens enviadas pelo admin
+media/
+PLANO.md

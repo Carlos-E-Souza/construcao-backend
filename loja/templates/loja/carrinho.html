@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block titulo %}Carrinho - Padaria{% endblock %}
+
+{% block conteudo %}
+<h1 class="h3 mb-3">Seu carrinho</h1>
+
+{% if itens %}
+    <table class="table bg-white align-middle">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in itens %}
+                <tr>
+                    <td>{{ item.produto.nome }}</td>
+                    <td>
+                        <form method="post" action="{% url 'atualizar_carrinho' item.produto.id %}" class="d-flex gap-2">
+                            {% csrf_token %}
+                            <input type="number" name="quantidade" value="{{ item.quantidade }}" min="0" class="form-control" style="width: 80px;">
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">Atualizar</button>
+                        </form>
+                    </td>
+                    <td>R$ {{ item.subtotal }}</td>
+                    <td>
+                        <form method="post" action="{% url 'remover_do_carrinho' item.produto.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Remover</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-between align-items-center">
+        <p class="fs-4 mb-0">Total: <strong>R$ {{ total }}</strong></p>
+        <a href="{% url 'finalizar_pedido' %}" class="btn btn-warning btn-lg">Finalizar pedido</a>
+    </div>
+{% else %}
+    <p>Seu carrinho está vazio.</p>
+    <a href="{% url 'catalogo' %}" class="btn btn-warning">Ver produtos</a>
+{% endif %}
+{% endblock %}

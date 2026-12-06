@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block titulo %}Pedido #{{ pedido.id }} - Padaria{% endblock %}
+
+{% block conteudo %}
+<h1 class="h3 mb-3">Pedido #{{ pedido.id }}</h1>
+
+<div class="bg-white border rounded p-3 mb-4">
+    <p>Status: <span class="badge bg-secondary">{{ pedido.get_status_display }}</span></p>
+
+    {% if pedido.tipo_entrega == "RETIRADA" %}
+        <div class="text-center my-4">
+            <p class="mb-1">Sua senha de retirada</p>
+            <p class="display-1 fw-bold">{{ pedido.senha_retirada }}</p>
+            <p class="fs-5">Retire às <strong>{{ pedido.horario_retirada|time:"H:i" }}</strong></p>
+            <p class="text-muted">Apresente esta senha no balcão.</p>
+        </div>
+    {% else %}
+        <p>Entrega em: <strong>{{ pedido.endereco_entrega }}</strong></p>
+        <p class="text-muted">Seu pedido será entregue em breve.</p>
+    {% endif %}
+</div>
+
+<h2 class="h5">Itens</h2>
+<table class="table bg-white">
+    {% for item in pedido.itens.all %}
+        <tr>
+            <td>{{ item.quantidade }}x {{ item.produto.nome }}</td>
+            <td class="text-end">R$ {{ item.calcular_subtotal }}</td>
+        </tr>
+    {% endfor %}
+    <tr>
+        <th>Total{% if pedido.tipo_entrega == "ENTREGA" %} (com taxa de entrega){% endif %}</th>
+        <th class="text-end">R$ {{ pedido.valor_total }}</th>
+    </tr>
+</table>
+
+<a href="{% url 'meus_pedidos' %}" class="btn btn-outline-secondary">Ver meus pedidos</a>
+{% endblock %}

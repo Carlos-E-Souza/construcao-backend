@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block titulo %}Finalizar pedido - Padaria{% endblock %}
+
+{% block conteudo %}
+<h1 class="h3 mb-3">Finalizar pedido</h1>
+
+<div class="row">
+    <div class="col-md-7 mb-4">
+        <form method="post" class="bg-white border rounded p-3">
+            {% csrf_token %}
+
+            {% if not existem_horarios_disponiveis %}
+                <div class="alert alert-warning">
+                    Não há horários de retirada disponíveis hoje. Escolha "Receber em casa".
+                </div>
+            {% endif %}
+
+            {{ formulario.as_div }}
+
+            <p class="text-muted small mt-2">Entrega em casa tem taxa de R$ {{ taxa_entrega }}.</p>
+
+            <button type="submit" class="btn btn-warning btn-lg w-100">Confirmar pedido</button>
+        </form>
+    </div>
+
+    <div class="col-md-5">
+        <div class="bg-white border rounded p-3">
+            <h2 class="h5">Resumo</h2>
+            <ul class="list-unstyled">
+                {% for item in itens %}
+                    <li class="d-flex justify-content-between">
+                        <span>{{ item.quantidade }}x {{ item.produto.nome }}</span>
+                        <span>R$ {{ item.subtotal }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+            <hr>
+            <p class="fs-5 mb-0">Total dos produtos: <strong>R$ {{ total }}</strong></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
